@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+
+<html lang="ar">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <title>متجر الحلويات</title>
+
+  <style>
+
+    body {
+
+      margin: 0;
+
+      font-family: "Cairo", sans-serif;
+
+      background: linear-gradient(to right, #ffe4e1, #fff5f0);
+
+      color: #333;
+
+      direction: rtl;
+
+      overflow-x: hidden;
+
+    }
+
+
+
+    /* القائمة الجانبية */
+
+    .sidebar {
+
+      position: fixed;
+
+      right: 0;
+
+      top: 0;
+
+      width: 200px;
+
+      height: 100%;
+
+      background: #ffc0cb;
+
+      padding-top: 40px;
+
+      box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+
+    }
+
+    .sidebar a {
+
+      display: block;
+
+      text-decoration: none;
+
+      color: #fff;
+
+      padding: 12px;
+
+      text-align: center;
+
+      font-weight: bold;
+
+      transition: 0.3s;
+
+    }
+
+    .sidebar a:hover {
+
+      background: #ff8fa3;
+
+    }
+
+
+
+    /* العنوان */
+
+    .title {
+
+      text-align: center;
+
+      font-size: 50px;
+
+      font-weight: bold;
+
+      margin-top: 100px;
+
+      color: #ff4d6d;
+
+      animation: fadeInDown 1.5s ease-in-out;
+
+    }
+
+    .title::before, .title::after {
+
+      content: "💖";
+
+      margin: 0 10px;
+
+    }
+
+    .subtitle {
+
+      text-align: center;
+
+      font-size: 20px;
+
+      margin-top: -10px;
+
+      color: #444;
+
+      animation: fadeInUp 2s ease-in-out;
+
+    }
+
+
+
+    /* صناديق العدادات */
+
+    .container {
+
+      margin: 40px auto;
+
+      text-align: center;
+
+      width: 70%;
+
+    }
+
+    .timer-box {
+
+      background: #fff;
+
+      border: 2px solid #ffc0cb;
+
+      border-radius: 15px;
+
+      padding: 20px;
+
+      margin: 20px 0;
+
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+
+      transition: transform 0.3s;
+
+    }
+
+    .timer-box:hover {
+
+      transform: scale(1.05);
+
+    }
+
+    .timer-box h2 {
+
+      margin-bottom: 15px;
+
+      color: #ff4d6d;
+
+    }
+
+    .time {
+
+      font-size: 25px;
+
+      font-weight: bold;
+
+      color: #333;
+
+    }
+
+
+
+    /* أنيميشن */
+
+    @keyframes fadeInDown {
+
+      from { opacity: 0; transform: translateY(-30px); }
+
+      to { opacity: 1; transform: translateY(0); }
+
+    }
+
+    @keyframes fadeInUp {
+
+      from { opacity: 0; transform: translateY(30px); }
+
+      to { opacity: 1; transform: translateY(0); }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+
+
+  <!-- موسيقى خلفية -->
+
+  <audio autoplay loop hidden>
+
+    <source src="music.mp3" type="audio/mpeg">
+
+  </audio>
+
+
+
+  <!-- القائمة -->
+
+  <div class="sidebar">
+
+    <a href="index.html">🏠 الصفحة الرئيسية</a>
+
+    <a href="catalog.html">📸 الكتالوج</a>
+
+  </div>
+
+
+
+  <!-- العنوان -->
+
+  <div class="title">متجر الحلويات</div>
+
+  <div class="subtitle">لأفضل أنواع الحلويات</div>
+
+
+
+  <!-- وصف -->
+
+  <div class="container">
+
+    <p style="font-size: 18px; line-height: 1.8;">
+
+      متجر حلويات فاخر 🍬🍫<br>
+
+      يحتوي المتجر على قطع نادرة وفريدة جدًا من الحلويات<br>
+
+      التي تم صنعها في سوهاج والخاصّة فقط بعميل واحد وهو <b>محمد مصطفى</b> 💎
+
+    </p>
+
+
+
+    <!-- العداد الأول -->
+
+    <div class="timer-box">
+
+      <h2>⏰ وقت شراء الحلويات</h2>
+
+      <div class="time" id="timer1"></div>
+
+    </div>
+
+
+
+    <!-- العداد الثاني -->
+
+    <div class="timer-box">
+
+      <h2>🍯 تاريخ صنع الحلويات</h2>
+
+      <div class="time" id="timer2"></div>
+
+    </div>
+
+  </div>
+
+  <!-- 🎵 موسيقى خلفية -->
+
+<audio id="bg-music" autoplay loop>
+
+  <source src="music/song.mp3" type="audio/mpeg">
+
+  متصفحك لا يدعم تشغيل الصوت.
+
+</audio>
+
+
+
+<!-- 🔘 زر التحكم -->
+
+<button id="music-toggle" style="
+
+  position: fixed;
+
+  bottom: 20px;
+
+  right: 20px;
+
+  background: #ff6f91;
+
+  color: white;
+
+  border: none;
+
+  padding: 10px 15px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  font-weight: bold;
+
+  box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+
+">
+
+  ⏸ إيقاف الموسيقى
+
+</button>
+
+
+
+<script>
+
+  const music = document.getElementById("bg-music");
+
+  const btn = document.getElementById("music-toggle");
+
+
+
+  btn.addEventListener("click", () => {
+
+    if (music.paused) {
+
+      music.play();
+
+      btn.textContent = "⏸ إيقاف الموسيقى";
+
+    } else {
+
+      music.pause();
+
+      btn.textContent = "▶ تشغيل الموسيقى";
+
+    }
+
+  });
+
+</script>
+
+
+
+
+
+  <script>
+
+    // دالة لحساب الوقت منذ تاريخ معين
+
+    function startTimer(id, startDate) {
+
+      function update() {
+
+        let now = new Date();
+
+        let diff = now - startDate;
+
+
+
+        let seconds = Math.floor(diff / 1000);
+
+        let minutes = Math.floor(seconds / 60);
+
+        let hours = Math.floor(minutes / 60);
+
+        let days = Math.floor(hours / 24);
+
+
+
+        hours %= 24;
+
+        minutes %= 60;
+
+        seconds %= 60;
+
+
+
+        document.getElementById(id).innerHTML =
+
+          days + " يوم | " + hours + " ساعة | " +
+
+          minutes + " دقيقة | " + seconds + " ثانية";
+
+      }
+
+      update();
+
+      setInterval(update, 1000);
+
+    }
+
+
+
+    // وقت شراء الحلويات (4/6/2025 04:21)
+
+    startTimer("timer1", new Date("June 4, 2025 04:21:00"));
+
+
+
+    // تاريخ صنع الحلويات (8/5/2006)
+
+    startTimer("timer2", new Date("May 8, 2006 00:00:00"));
+
+  </script>
+
+
+
+</body>
+
+</html>

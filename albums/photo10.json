@@ -1,0 +1,8 @@
+{
+  "title": "ألبوم صورة 10",
+  "images": [
+    { "src": "images/albums/photo10/1.jpg", "caption": "صورة 10-1" },
+    { "src": "images/albums/photo10/2.jpg", "caption": "صورة 10-2" },
+    { "src": "images/albums/photo10/3.jpg", "caption": "صورة 10-3" }
+  ]
+}

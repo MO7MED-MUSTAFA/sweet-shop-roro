@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كتالوج الحلويات</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(120deg, #fff0f5, #ffe4e1);
+      text-align: center;
+      direction: rtl;
+    }
+    header {
+      background: #ff6f91;
+      padding: 20px;
+      color: white;
+      font-size: 28px;
+      font-weight: bold;
+    }
+    .catalog-title {
+      margin: 20px 0 10px;
+      font-size: 26px;
+      color: #333;
+    }
+    .blessings {
+      font-size: 18px;
+      color: #ff1493;
+      margin-bottom: 20px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+    .item {
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+    .item:hover {
+      transform: scale(1.05);
+    }
+    img {
+      max-width: 100%;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .name {
+      margin-top: 8px;
+      font-weight: bold;
+      color: #333;
+    }
+    .price {
+      margin-top: 4px;
+      font-weight: bold;
+      color: #555;
+    }
+    nav {
+      position: fixed;
+      top: 50%;
+      left: 10px;
+      transform: translateY(-50%);
+      background: #ff6f91;
+      padding: 10px;
+      border-radius: 10px;
+    }
+    nav a {
+      display: block;
+      margin: 10px 0;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* 🎨 تخصيص الـ Lightbox */
+    .lightboxOverlay {
+      background: linear-gradient(120deg, rgba(255,240,245,0.95), rgba(255,228,225,0.95)) !important;
+    }
+    .lb-data .lb-caption {
+      color: #ff1493 !important;
+      font-weight: bold;
+      font-size: 18px;
+      background: rgba(255,182,193,0.6);
+      padding: 6px 10px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+    .lb-data .lb-number {
+      color: #ff6f91 !important;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+    .lb-close, .lb-prev, .lb-next {
+      filter: invert(1);
+      opacity: 0.9 !important;
+      transition: transform 0.3s ease;
+    }
+    .lb-close:hover, .lb-prev:hover, .lb-next:hover {
+      opacity: 1 !important;
+      transform: scale(1.2);
+    }
+
+    /* ✨ أنيميشن الفتح */
+    .lb-image {
+      animation: fadeZoom 0.6s ease;
+    }
+    @keyframes fadeZoom {
+      0% { opacity: 0; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- 🎵 موسيقى خلفية -->
+<audio id="bg-music" autoplay loop>
+  <source src="music/song.mp3" type="audio/mpeg">
+  متصفحك لا يدعم تشغيل الصوت.
+</audio>
+
+<!-- 🔘 زر التحكم -->
+<button id="music-toggle" style="
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #ff6f91;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+">
+  ⏸ إيقاف الموسيقى
+</button>
+
+<script>
+  const music = document.getElementById("bg-music");
+  const btn = document.getElementById("music-toggle");
+
+  btn.addEventListener("click", () => {
+    if (music.paused) {
+      music.play();
+      btn.textContent = "⏸ إيقاف الموسيقى";
+    } else {
+      music.pause();
+      btn.textContent = "▶ تشغيل الموسيقى";
+    }
+  });
+</script>
+
+
+  <header>كتالوج الحلويات</header>
+
+  <h2 class="catalog-title">هنا تجد الحلويات النادرة</h2>
+  <div class="blessings">
+    ماشاء الله 🌸 – تبارك الرحمن 💖 – سبحان الخالق ✨
+  </div>
+
+  <div class="gallery">
+    <div class="item">
+      <a href="images/photo1.jpg" data-lightbox="catalog" data-title="بسبوسة بالمكسرات">
+        <img src="images/photo1.jpg" alt="بسبوسة بالمكسرات">
+      </a>
+      <div class="name">بسبوسة بالمكسرات</div>
+      <div class="price">لا يقدر بثمن</div>
+    </div>
+    <div class="item">
+      <a href="images/photo2.jpg" data-lightbox="catalog" data-title="كنافة بالمانجا أو النوتيلا">
+        <img src="images/photo2.jpg" alt="كنافة بالمانجا أو النوتيلا">
+      </a>
+      <div class="name">كنافة بالمانجا أو النوتيلا</div>
+      <div class="price">لا يقدر بثمن</div>
+    </div>
+    <div class="item">
+      <a href="images/photo3.jpg" data-lightbox="catalog" data-title="تشيز كيك (Cheesecake)">
+        <img src="images/photo3.jpg" alt="تشيز كيك (Cheesecake)">
+      </a>
+      <div class="name">تشيز كيك (Cheesecake)</div>
+      <div class="price">لا يقدر بثمن</div>
+    </div>
+    <div class="item">
+      <a href="images/photo4.jpg" data-lightbox="catalog" data-title="تيراميسو (Tiramisu)">
+        <img src="images/photo4.jpg" alt="تيراميسو (Tiramisu)">
+      </a>
+      <div class="name">تيراميسو (Tiramisu)</div>
+      <div class="price">لا يقدر بثمن</div>
+    </div>
+    <div class="item">
+      <a href="images/photo5.jpg" data-lightbox="catalog" data-title="براونيز (Brownies)">
+        <img src="images/photo5.jpg" alt="براونيز (Brownies)">
+      </a>
+      <div class="name">براونيز (Brownies)</div>
+      <div class="price">لا يقدر بثمن</div>
+    </div>
+    <div class="item">
+      <a href="images/photo6.jpg" data-lightbox="catalog" data-title="كريم كراميل">
+        <img src="images/photo6.jpg" alt="كريم كراميل">
+      </a>
+      <div class="name">كريم كراميل</div>
+      <div class="price">لا يقدر بثمن</div>
+    </div>
+    <div class="item">
+      <a href="images/photo7.jpg" data-lightbox="catalog" data-title="آيس كريم بنكهات مختلفة">
+        <img src="images/photo7.jpg" alt="آيس كريم بنكهات مختلفة">
+      </a>
+      <div class="name">آيس كريم بنكهات مختلفة</div>
+      <div class="price">لا يقدر بثمن</div>
+    </div>
+    <div class="item">
+      <a href="images/photo8.jpg" data-lightbox="catalog" data-title="بقلاوة بالفستق">
+        <img src="images/photo8.jpg" alt="بقلاوة بالفستق">
+      </a>
+      <div class="name">بقلاوة بالفستق</div>
+      <div class="price">لا يقدر بثمن</div>
+    </div>
+    <div class="item">
+      <a href="images/photo9.jpg" data-lightbox="catalog" data-title="مولتن كيك (Chocolate Lava Cake)">
+        <img src="images/photo9.jpg" alt="مولتن كيك (Chocolate Lava Cake)">
+      </a>
+      <div class="name">مولتن كيك (Chocolate Lava Cake)</div>
+      <div class="price">لا يقدر بثمن</div>
+    </div>
+    <div class="item">
+      <a href="images/photo10.jpg" data-lightbox="catalog" data-title="مهلبية بالقشطة والفستق">
+        <img src="images/photo10.jpg" alt="مهلبية بالقشطة والفستق">
+      </a>
+      <div class="name">مهلبية بالقشطة والفستق</div>
+      <div class="price">لا يقدر بثمن</div>
+    </div>
+  </div>
+
+  <nav>
+    <a href="index.html">🏠 الصفحة الرئيسية</a>
+    <a href="catalog.html">📖 الكتالوج</a>
+  </nav>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox-plus-jquery.min.js"></script>
+  <script>
+    // إعدادات Lightbox
+    lightbox.option({
+      'resizeDuration': 400,
+      'fadeDuration': 400,
+      'imageFadeDuration': 400,
+      'wrapAround': true,
+      'alwaysShowNavOnTouchDevices': true,
+      'showImageNumberLabel': true
+    })
+  </script>
+</body>
+</html>

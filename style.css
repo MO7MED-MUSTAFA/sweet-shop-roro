@@ -1,0 +1,100 @@
+body {
+  font-family: "Tahoma", sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #fff0f5;
+  color: #333;
+  direction: rtl;
+  text-align: center;
+}
+
+header {
+  background: #ff80bf;
+  padding: 15px;
+}
+header h1 {
+  margin: 0;
+  font-size: 28px;
+  color: white;
+}
+nav ul {
+  list-style: none;
+  padding: 0;
+}
+nav ul li {
+  display: inline;
+  margin: 0 10px;
+}
+nav ul li a {
+  color: white;
+  text-decoration: none;
+}
+
+.catalog .items {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.catalog .item {
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 0 5px #ccc;
+  width: 150px;
+}
+.catalog img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.countdown {
+  background: white;
+  margin: 20px auto;
+  padding: 15px;
+  border-radius: 10px;
+  width: 250px;
+  box-shadow: 0 0 10px #ccc;
+}
+
+/* ========= إضافات محمد ========= */
+
+/* تأثير القلوب المتساقطة */
+@keyframes fall {
+  0% { transform: translateY(-10%); opacity: 1; }
+  100% { transform: translateY(110vh); opacity: 0; }
+}
+.heart {
+  position: fixed;
+  top: -10px;
+  color: #ff4d94;
+  font-size: 20px;
+  animation: fall linear forwards;
+  z-index: 999;
+}
+
+/* أنيميشن الصور */
+.catalog img {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.catalog img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px #ff80bf;
+}
+
+/* زر المفاجأة */
+.surprise-btn {
+  display: block;
+  margin: 20px auto;
+  padding: 10px 20px;
+  font-size: 18px;
+  background: #ff66b2;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.surprise-btn:hover {
+  background: #ff3385;
+}
